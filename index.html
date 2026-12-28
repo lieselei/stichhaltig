@@ -1,539 +1,149 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-AT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FBFBFC">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Stichhaltig%22%2C%20%22short_name%22%3A%20%22Stichhaltig%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23FBFBFC%22%2C%20%22theme_color%22%3A%20%22%23FBFBFC%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520rx%253D%2522110%2522%2520fill%253D%2522%2523FBFBFC%2522/%253E%253Ccircle%2520cx%253D%2522256%2522%2520cy%253D%2522256%2522%2520r%253D%2522150%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523EDEFF3%2522%2520stroke-width%253D%252244%2522/%253E%253Cpath%2520d%253D%2522M256%2520106a150%2520150%25200%25201%25201-106%252044%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523F7C93E%2522%2520stroke-width%253D%252244%2522%2520stroke-linecap%253D%2522round%2522/%253E%253Ctext%2520x%253D%2522256%2522%2520y%253D%2522292%2522%2520font-family%253D%2522Montserrat%252CArial%252Csans-serif%2522%2520font-size%253D%2522120%2522%2520font-weight%253D%2522800%2522%2520text-anchor%253D%2522middle%2522%2520fill%253D%2522%25232B3A4A%2522%253ESt%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22110%22%20fill%3D%22%23FBFBFC%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23EDEFF3%22%20stroke-width%3D%2244%22/%3E%3Cpath%20d%3D%22M256%20106a150%20150%200%201%201-106%2044%22%20fill%3D%22none%22%20stroke%3D%22%23F7C93E%22%20stroke-width%3D%2244%22%20stroke-linecap%3D%22round%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22292%22%20font-family%3D%22Montserrat%2CArial%2Csans-serif%22%20font-size%3D%22120%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%232B3A4A%22%3ESt%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22110%22%20fill%3D%22%23FBFBFC%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23EDEFF3%22%20stroke-width%3D%2244%22/%3E%3Cpath%20d%3D%22M256%20106a150%20150%200%201%201-106%2044%22%20fill%3D%22none%22%20stroke%3D%22%23F7C93E%22%20stroke-width%3D%2244%22%20stroke-linecap%3D%22round%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22292%22%20font-family%3D%22Montserrat%2CArial%2Csans-serif%22%20font-size%3D%22120%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%232B3A4A%22%3ESt%3C/text%3E%3C/svg%3E">
-<title>Stichhaltig</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet">
-<style>
-  :root{--ink:#2B3A4A;--ink2:#6B7785;--mute:#A0A8B3;--line:#EDEFF3;--line2:#DDE1E8;--sun:#F7C93E;--sun2:#F9DE83;--sun3:#FDF3CF;--bg:#FBFBFC;--dot:#D5DAE2}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{background:var(--bg);font-family:Montserrat,system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
-  #app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
-  main{flex:1;padding:22px 22px 96px}
-  nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 6px calc(14px + env(safe-area-inset-bottom));z-index:5}
-  nav>div{max-width:480px;margin:0 auto;display:flex;width:100%}
-  nav button{flex:1;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--ink2);padding:6px 0}
-  nav button span{display:block;width:30px;height:4px;border-radius:2px;margin:0 auto 7px;background:transparent}
-  nav button.on{color:var(--ink)}nav button.on span{background:var(--sun)}
-  h1{font-size:26px;font-weight:800;letter-spacing:-.5px;margin:16px 0 6px}
-  .head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500;color:var(--ink2);line-height:1.5}
-  .head b{color:var(--ink);font-weight:800}
-  .lead{font-size:13px;color:var(--ink2);font-weight:500;margin-bottom:10px;line-height:1.5}
-  .ring{position:relative;width:78px;height:78px;flex:none}
-  .ring svg{width:78px;height:78px;transform:rotate(-90deg)}
-  .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-  .ring .c b{font-size:15px;font-weight:800}.ring .c small{font-size:9px;font-weight:600;color:var(--ink2);margin-top:2px}
-  svg.chart{display:block;width:100%;margin-top:12px}
-  .now{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px;padding-bottom:14px;border-bottom:2px solid var(--ink);min-width:0}
-  .now>div{min-width:0}
-  .now small{display:block;font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:3px}
-  .now .w{font-size:15px;font-weight:500;color:var(--ink)}
-  .now .w b{font-size:15px;font-weight:500;color:var(--ink)}
-  .now .s{font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;background:linear-gradient(transparent 62%,var(--sun2) 62%) no-repeat left/100% 100%}
-  .prot{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink2)}
-  .prot b{color:var(--ink);font-size:15px;font-weight:800}
-  .prot .bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.prot .bar i{display:block;height:100%;background:var(--sun)}
-  .entry{display:grid;grid-template-columns:44px 1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45;align-items:baseline;font-weight:500}
-  .entry .d{font-weight:700;font-size:13px}.entry .d small{font-weight:500;color:var(--ink2);margin-left:3px}
-  .entry span{color:var(--ink)}
-  .entry.tap{cursor:pointer}
-  .entry .x{color:var(--mute);font-size:16px;padding:0 4px;cursor:pointer}
-  .today{border-bottom:0;padding-top:16px;cursor:pointer}.today .t{font-weight:800}
-  .today i{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--sun);vertical-align:-5px;margin-right:8px;text-align:center;font-style:normal;line-height:22px;font-weight:800}
-  .foot{padding:12px 0;font-size:13px;font-weight:600;color:var(--ink2);border-top:1px solid var(--line);line-height:1.6}.foot b{color:var(--ink)}
-  .sec{font-size:12px;font-weight:600;color:var(--ink2);margin:18px 0 4px}
-  .tr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
-  .tr .n{font-size:15px;font-weight:800}.tr .n small{display:block;font-size:12px;font-weight:500;color:var(--ink2);margin-top:2px}
-  .tr .v{font-size:14px;font-weight:600;color:var(--ink2);text-align:right}
-  .tr .v i{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--sun);text-align:center;line-height:24px;font-style:normal;font-weight:800;margin-left:8px;vertical-align:middle}
-  .tr.off .n{color:var(--ink2);font-weight:600}.tr.off .v i{background:var(--line)}
-  .tabs{display:flex;gap:6px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:12px}
-  .tabs span{padding:8px 0 10px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;border-bottom:3px solid transparent}
-  .tabs span.on{color:var(--ink);font-weight:800;border-color:var(--sun)}
-  .rng{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-  .rng span{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:#F1F3F6;color:var(--ink2);cursor:pointer}
-  .rng span.on{background:var(--sun);color:var(--ink)}
-  .kv{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px;padding-top:14px;border-top:2px solid var(--ink)}
-  .kv small{display:block;font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:4px}
-  .kv b{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1;display:block}.kv b span{font-size:13px;letter-spacing:0;margin-left:3px;color:var(--ink2)}
-  .kv em{font-style:normal;font-size:13px;font-weight:600;color:var(--ink2);display:block;margin-top:6px}
-  .note{font-size:12px;color:var(--ink2);font-weight:500;margin-top:14px;line-height:1.5}
-  .v3{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-  .v3 .n{font-weight:800}.v3 .a{color:var(--ink2);font-weight:600}.v3 .b{font-weight:800;text-align:right}
-  .v3 .b i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sun);margin-left:8px;vertical-align:middle}
-  .hdr{display:grid;grid-template-columns:1.3fr 1fr 1fr;font-size:11px;font-weight:600;color:var(--ink2);padding-bottom:6px}.hdr span:last-child{text-align:right}
-  .lg{display:flex;gap:14px;font-size:11px;font-weight:600;color:var(--ink2);margin-top:6px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
-  .cyc{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;font-weight:700}
-  .cyc span{color:var(--ink2);cursor:pointer;padding:6px 0}.cyc span.dis{color:var(--dot);cursor:default}
-  .cw{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .cw label{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:#F1F3F6;color:var(--ink2);cursor:pointer}
-  .cw label.on{background:var(--sun);color:var(--ink)}
-  .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-  .r .n{font-weight:800;flex:1}.r .n small{display:block;font-size:11px;font-weight:500;color:var(--ink2);margin-top:2px}
-  .r input,.r select{font:inherit;font-weight:500;font-size:15px;text-align:right;border:0;border-bottom:2px solid var(--line2);background:transparent;color:var(--ink);width:130px;padding:4px 0;outline:none}
-  .sw{width:40px;height:22px;border-radius:11px;background:var(--line);position:relative;flex:none;cursor:pointer}
-  .sw:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
-  .sw.on{background:var(--sun)}.sw.on:after{left:21px}
-  .btn{display:block;width:100%;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:800;font-size:15px;margin-top:18px;cursor:pointer}
-  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line2)}
-  .btn.danger{background:#fff;color:#B23B3B;border:1.5px solid #E9C9C9}
-  .buy{margin-top:14px;padding:14px 16px;background:var(--sun3);border-radius:12px;font-size:13px;font-weight:600;line-height:1.5}.buy b{display:block;font-size:15px;font-weight:800;margin-bottom:2px}
-  .back{position:fixed;inset:0;background:rgba(43,58,74,.35);z-index:10;display:none}
-  .sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:14px 22px calc(26px + env(safe-area-inset-bottom));z-index:11;display:none;box-shadow:0 -10px 40px rgba(43,58,74,.15)}
-  .sheet>div{max-width:480px;margin:0 auto}
-  .grip{width:40px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 16px}
-  .sheet h2{font-size:22px;font-weight:800;letter-spacing:-.3px}
-  .sheet .lead{margin:4px 0 14px}
-  .when{font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:12px}
-  .when input{font:inherit;font-weight:800;font-size:13px;border:0;border-bottom:2px solid var(--line2);background:transparent;color:var(--ink);padding:2px 0;outline:none}
-  .big{width:100%;font:inherit;font-size:34px;font-weight:800;letter-spacing:-1px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:6px 0;color:var(--ink);outline:none}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;text-align:center;margin-top:6px}
-  .ic{cursor:pointer}.ic svg{width:52px;height:52px;display:block;margin:0 auto 6px;border-radius:50%;background:#F1F3F6;padding:12px}
-  .ic span{font-size:11px;font-weight:600;color:var(--ink2);display:block;line-height:1.25}
-  .ic.sel svg{background:var(--sun)}.ic.sel span{color:var(--ink);font-weight:800}
-  .sub{margin-top:16px;font-size:12px;font-weight:600;color:var(--ink2)}
-  .scale{display:flex;gap:8px;margin-top:8px}
-  .scale i{flex:1;height:36px;border-radius:8px;background:#F1F3F6;font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
-  .scale i.sel{background:var(--sun)}
-  .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:8px}
-  .f2 label,.f1 label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-top:10px}
-  .f2 input,.f1 input,.f1 select,.f2 select{width:100%;font:inherit;font-size:20px;font-weight:800;border:0;border-bottom:2px solid var(--line2);background:transparent;padding:6px 0;color:var(--ink);outline:none}
-  .f1 select,.f2 select{font-size:16px}
-  .none{margin-top:12px;text-align:center;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer}
-  .toast{position:fixed;left:22px;right:22px;bottom:90px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20;max-width:436px;margin:0 auto}
-  .toast.show{opacity:1}
-  .empty{padding:30px 0;text-align:center;font-size:14px;color:var(--ink2);font-weight:500;line-height:1.6}
-  .full{display:inline-block;font-size:10px;font-weight:800;background:var(--ink);color:#fff;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
-  .fig{display:grid;grid-template-columns:120px 1fr;gap:14px}
-  .fig svg{width:120px}
-  .fig .line{stroke:var(--dot);stroke-width:2;stroke-dasharray:4 4}.fig .line.on{stroke:var(--sun);stroke-width:4;stroke-dasharray:none}
-  .fig .m{padding:8px 0;border-bottom:1px solid var(--line)}
-  .fig .m label{font-size:13px;font-weight:800;display:block}.fig .m small{font-size:10px;color:var(--ink2);font-weight:500;display:block;line-height:1.3}
-  .fig .m input{width:100%;font:inherit;font-size:20px;font-weight:800;border:0;border-bottom:2px solid var(--line2);background:transparent;padding:2px 0;color:var(--ink);outline:none}
-  .body{display:block;width:170px;margin:0 auto}
-  .body .z{fill:#F1F3F6;stroke:#fff;stroke-width:2;cursor:pointer}
-  .body .z.sel{fill:var(--sun)}
-  .body .z.prev{fill:var(--line2)}
-  .body .z.last{fill:var(--sun3);stroke:var(--sun)}
-  .body text{font-size:7px;font-weight:700;fill:var(--ink2);pointer-events:none;text-anchor:middle}
-  .pop{position:fixed;left:22px;right:22px;top:50%;transform:translateY(-50%);max-width:436px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;z-index:12;display:none;box-shadow:0 20px 60px rgba(43,58,74,.25)}
-  .pop h2{font-size:20px;font-weight:800}.pop p{font-size:13px;color:var(--ink2);font-weight:500;line-height:1.55;margin-top:8px}
-</style>
+<title>Trnava gemeinsam</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Kalender, Treffpunkte, Chat und Reiseführer für unseren Aufenthalt in Trnava, 10. bis 19. Jänner 2027.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e5265">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app">
-  <main id="main"></main>
-  <nav><div>
-    <button data-v="start" class="on"><span></span>Start</button>
-    <button data-v="diary"><span></span>Tagebuch</button>
-    <button data-v="tracks"><span></span>Tracks</button>
-    <button data-v="settings"><span></span>Einstellungen</button>
-  </div></nav>
-</div>
-<div class="back" id="back"></div>
-<div class="sheet" id="sheet"><div id="sheetBody"></div></div>
-<div class="pop" id="pop"></div>
-<div class="toast" id="toast"></div>
-<input type="file" id="importFile" accept="application/json" style="display:none">
+<header class="top">
+  <a class="brand" href="#heute">Trnava</a>
+  <span id="status" role="status"></span>
+  <button id="btn-profile" type="button" class="quiet">Gruppe</button>
+</header>
 
-<script>
-/* ---------- Daten ---------- */
-const KEY='stichhaltig.v1';
-const DOSES=['2,5','5','7,5','10','12,5','15'];
-const TRACKS=[
-  {id:'weight',n:'Gewicht',core:1,d:'Waage, Wochentrend, Kurve, BMI.'},
-  {id:'piks',n:'Piks',core:1,d:'Dosis, Stelle am Körperschema, Klicks.'},
-  {id:'mood',n:'Stimmung',core:1,d:'Wie es dir geht, mit einem Tipp.'},
-  {id:'body',n:'Körpergefühl',core:1,d:'Energie, Müdigkeit, Sättigung, Heißhunger.'},
-  {id:'side',n:'Nebenwirkungen',core:1,d:'Jede einzeln, mit eigener Stärke. Tage seit Piks.'},
-  {id:'digest',n:'Verdauung',core:1,d:'Ein Tipp am Tag.'},
-  {id:'protein',n:'Protein',full:1,d:'Tagesziel aus deinem Zielgewicht. Nur das Ziel, kein Zählen.'},
-  {id:'size',n:'Konfektion',full:1,d:'Hose, Oberteil, BH. Als Treppe in den Grafiken, als Erfolg am Start.'},
-  {id:'win',n:'Erfolg jenseits der Waage',full:1,d:'In deinen Worten. Steht am Start neben dem Gewicht.'},
-  {id:'pain',n:'Schmerzen',full:1,d:'Knie, Hüfte, Rücken, Füße, Schulter, Hände. Jede Stelle mit eigener Stärke. Schmerzfreie Tage als Grafik.'},
-  {id:'sleep',n:'Schlaf',full:1,d:'Schlafqualität mit einem Tipp, Stunden optional. Verlauf in den Grafiken.'},
-  {id:'cycle',n:'Zyklus',full:1,d:'Periode, Heißhunger, Völlegefühl, Wasser. Zyklen übereinander, Gewichtskurve je Zyklus einblendbar.'},
-  {id:'circ',n:'Umfang',full:1,d:'Brust, Bauch, Hüfte, Oberarm, Oberschenkel, mit Figur, die die Messstelle zeigt.'},
-  {id:'blood',n:'Blutwerte',full:1,d:'Befunde nebeneinander. Cholesterin, Leber, Harnsäure, HbA1c und mehr. Keine Bewertung.'},
-  {id:'bp',n:'Blutdruck',full:1,d:'Oben und unten, als Verlauf.'}
-];
-const DEF={settings:{name:'',height:'',startWeight:'',startDate:today(),goal:'',med:'Mounjaro',ingredient:'Tirzepatid',dose:'2,5',piksDay:4,penOpen:'',clicking:0,clicksPerDose:'',proteinFactor:'1,2',
-  tracks:{weight:1,piks:1,mood:1,body:1,side:1,digest:1,protein:1,size:1,win:1,pain:0,sleep:0,cycle:0,circ:0,blood:0,bp:0,tip:0}},entries:[]};
-let S=load();
-function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);o.settings=Object.assign({},DEF.settings,o.settings||{});o.settings.tracks=Object.assign({},DEF.settings.tracks,o.settings.tracks||{});o.entries=o.entries||[];
-  const BODY=['Energie','Müde','Leicht','Schwer','Satt','Heißhunger'];o.entries.forEach(e=>{if(e.type==='mood'&&e.tags){const b=e.tags.filter(t=>BODY.includes(t));if(b.length&&b.length===e.tags.length)e.type='body';}});return o;}}catch(e){}return JSON.parse(JSON.stringify(DEF));}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Speichern nicht möglich. Öffne die Datei in Chrome, nicht in einer Vorschau.');}}
-function today(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
-function add(e){e.id=Date.now()+Math.random().toString(16).slice(2);e.date=e.date||today();S.entries.push(e);save();}
-function del(id){S.entries=S.entries.filter(e=>e.id!==id);save();render();}
-const byType=t=>S.entries.filter(e=>e.type===t).sort((a,b)=>a.date<b.date?-1:1);
-const last=t=>{const a=byType(t);return a[a.length-1];};
-const num=v=>{if(v==null||v==='')return NaN;return parseFloat(String(v).replace(',','.'));};
-const fmt=(v,d=1)=>isNaN(v)?'–':v.toFixed(d).replace('.',',');
-const DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];const MON=['Jän','Feb','März','Apr','Mai','Juni','Juli','Aug','Sept','Okt','Nov','Dez'];
-function dlabel(iso){const d=new Date(iso+'T12:00');return DAYS[d.getDay()]+'<small>'+d.getDate()+'.'+(d.getMonth()+1)+'.</small>';}
-function dlong(iso){const d=new Date(iso+'T12:00');return d.getDate()+'. '+MON[d.getMonth()];}
-function dyear(iso){const d=new Date(iso+'T12:00');return MON[d.getMonth()]+' '+d.getFullYear();}
-function daysBetween(a,b){return Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);}
-function addDays(iso,n){const d=new Date(iso+'T12:00');d.setDate(d.getDate()+n);return today(d);}
+<main>
+<section id="heute" class="view">
+  <div class="hero">
+    <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e5265"/><stop offset=".62" stop-color="#5f9ea0"/><stop offset="1" stop-color="#ffc9ad"/></linearGradient>
+        <linearGradient id="dome" x1="0" x2="1"><stop offset="0" stop-color="#8fc4b7"/><stop offset="1" stop-color="#3f7f7c"/></linearGradient>
+      </defs>
+      <rect width="900" height="420" fill="url(#sky)"/>
+      <path d="M0 300Q120 235 260 285T520 262T900 292V420H0Z" fill="#a9c9c4" opacity=".65"/>
+      <!-- Dom St. Nikolaus -->
+      <g>
+        <path d="M585 270 640 215h110l45 55v120H585Z" fill="#9c4a3c"/><path d="M585 270 640 215h110l45 55Z" fill="#fff"/>
+        <path d="M520 165h56v225h-56Z" fill="#fbe3d2"/><path d="M553 165h23v225h-23Z" fill="#dba993"/>
+        <path d="M608 165h56v225h-56Z" fill="#fbe3d2"/><path d="M641 165h23v225h-23Z" fill="#dba993"/>
+        <path id="on" d="M516 166c0-26 14-24 18-42 2-10 10-14 14-32 4 18 12 22 14 32 4 18 18 16 18 42Z" fill="url(#dome)"/><use href="#on" x="88"/>
+        <path d="M546 72h4v22h-4zM634 72h4v22h-4z" fill="#ffd36b"/>
+        <path d="M541 190h13v30h-13zM541 250h13v26h-13zM629 190h13v30h-13zM629 250h13v26h-13z" fill="#0e5265"/>
+        <path d="M576 300h32v90h-32z" fill="#efc5ae"/>
+      </g>
+      <!-- Stadtturm -->
+      <g>
+        <path d="M250 150h86v240h-86Z" fill="#fff4ea"/><path d="M302 150h34v240h-34Z" fill="#e3b39d"/>
+        <path d="M238 142h110v14H238Z" fill="#fff"/><path d="M262 104h62v38h-62Z" fill="#fff4ea"/><path d="M299 104h25v38h-25Z" fill="#e3b39d"/>
+        <path d="M254 106c0-24 20-20 26-38 3-10 11-14 13-34 2 20 10 24 13 34 6 18 26 14 26 38Z" fill="url(#dome)"/>
+        <path d="M291 12h4v24h-4z" fill="#ffd36b"/>
+        <circle cx="293" cy="196" r="22" fill="#0e5265"/><circle cx="293" cy="196" r="17" fill="#fff"/><path d="M293 184v12l9 6" fill="none" stroke="#d8372a" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M284 246h16v32h-16zM284 306h16v32h-16z" fill="#ffd36b"/>
+      </g>
+      <!-- Häuser -->
+      <path d="M345 292h74v110h-74z" fill="#f2b98f"/><path d="M338 294l44-36 44 36z" fill="#fff"/><path d="M419 312h84v90h-84z" fill="#d8674f"/><path d="M412 314l49-34 49 34z" fill="#fff"/>
+      <path d="M362 314h12v18h-12zM390 314h12v18h-12zM436 332h12v18h-12zM472 332h12v18h-12z" fill="#ffe7a3"/>
+      <path d="M140 300h110v100H140z" fill="#e9d3c4"/><path d="M130 302l65-44 65 44z" fill="#fff"/><path d="M160 322h12v18h-12zM190 322h12v18h-12zM220 322h12v18h-12z" fill="#ffe7a3"/>
+      <!-- Stadtmauer -->
+      <path d="M0 345h70v-50h64v50h560v-36h66v36h140v75H0Z" fill="#a8402f"/><path d="M104 295h30v125h-30zM730 309h30v111h-30z" fill="#842f24"/>
+      <path d="M64 287h76v10H64zM688 301h78v10h-78zM0 340h70v8H0zM134 340h554v8H134zM766 340h134v8H766z" fill="#fff"/>
+      <path d="M0 398q150-20 330-6t330 0 240 2v26H0Z" fill="#fff"/>
+      <g fill="#fff" opacity=".9"><circle cx="60" cy="80" r="4"/><circle cx="150" cy="180" r="5"/><circle cx="190" cy="60" r="3"/><circle cx="400" cy="90" r="4"/><circle cx="450" cy="200" r="5"/><circle cx="700" cy="70" r="4"/><circle cx="820" cy="150" r="5"/><circle cx="760" cy="190" r="3"/><circle cx="860" cy="50" r="3"/><circle cx="480" cy="40" r="3"/><circle cx="90" cy="240" r="3"/><circle cx="840" cy="260" r="4"/></g>
+    </svg>
+    <div class="herotext"><h1 id="count">Trnava</h1><p>10. bis 19. Jänner 2027</p></div>
+  </div>
+  <div class="wrap two">
+    <div><div class="head"><h2>Als Nächstes</h2><button type="button" data-act="new-event" class="main">Termin eintragen</button></div><div id="next"></div></div>
+    <div><div class="head"><h2 id="city-h">Los in der Stadt</h2><a href="#kalender">Kalender</a></div><div id="city"></div></div>
+  </div>
+</section>
 
-/* ---------- Rechnungen ---------- */
-function weights(){return byType('weight').map(e=>({date:e.date,kg:num(e.kg)})).filter(w=>!isNaN(w.kg));}
-function trend(){const w=weights();if(!w.length)return NaN;const lastD=w[w.length-1].date;const win=w.filter(x=>daysBetween(x.date,lastD)<7);return win.reduce((s,x)=>s+x.kg,0)/win.length;}
-function startKg(){const s=num(S.settings.startWeight);if(!isNaN(s))return s;const w=weights();return w.length?w[0].kg:NaN;}
-function progress(){const s=startKg(),g=num(S.settings.goal),t=trend();if([s,g,t].some(isNaN)||s<=g)return NaN;return Math.max(0,Math.min(1,(s-t)/(s-g)));}
-function bmi(kg){const h=num(S.settings.height)/100;return isNaN(kg)||!h?NaN:kg/(h*h);}
-function proteinGoal(){const g=num(S.settings.goal),t=trend(),base=!isNaN(g)?g:t;return isNaN(base)?NaN:Math.round(base*(num(S.settings.proteinFactor)||1.2));}
-function proteinToday(){return byType('protein').filter(e=>e.date===today()).reduce((s,e)=>s+(num(e.g)||0),0);}
-function weekNo(){const sd=S.settings.startDate;return sd?Math.floor(daysBetween(sd,today())/7)+1:'';}
-function nextPiks(){const d=new Date();const want=+S.settings.piksDay;let diff=(want-d.getDay()+7)%7;if(diff===0){const p=last('piks');if(p&&p.date===today())diff=7;}const n=new Date(d);n.setDate(d.getDate()+diff);return DAYS[n.getDay()]+' '+n.getDate()+'.'+(n.getMonth()+1)+'.';}
-function penDays(){const open=S.settings.penOpen;if(!open)return null;return 30-daysBetween(open,today());}
-const RANGES=[['all','vom Start'],['365','1 Jahr'],['182','6 Monate'],['91','3 Monate'],['30','1 Monat']];
-let range='all';
-function rangeStart(){if(range==='all')return null;return addDays(today(),-parseInt(range));}
-function inRange(d){const r=rangeStart();return !r||d>=r;}
-function rangeUI(){return `<div class="rng">${RANGES.map(r=>`<span class="${range===r[0]?'on':''}" onclick="range='${r[0]}';render()">${r[1]}</span>`).join('')}</div>`;}
+<section id="kalender" class="view wrap" hidden>
+  <div class="head"><h1>Kalender</h1><button type="button" data-act="new-event" class="main">Termin eintragen</button></div>
+  <label class="check"><input type="checkbox" id="show-city" checked> Veranstaltungen in der Stadt anzeigen</label>
+  <div id="days"></div>
+</section>
 
-/* ---------- Ansichten ---------- */
-let view='start',tab='weight',cycOff=0;const cycW={};
-const main=document.getElementById('main');
-let ttab='in';
-function render(){if(view==='charts'){view='tracks';ttab='ch';}({start:rStart,diary:rDiary,tracks:rTracksWrap,settings:rSettings})[view]();window.scrollTo(0,0);}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');view=b.dataset.v;render();});
-function go(v){document.querySelector('nav button[data-v="'+v+'"]').click();}
-function askDel(id){if(confirm('Diesen Eintrag löschen?'))del(id);}
+<section id="treffpunkte" class="view wrap" hidden>
+  <div class="head"><h1>Treffpunkte</h1><button type="button" data-act="new-place" class="main">Treffpunkt eintragen</button></div>
+  <div id="places" class="cards"></div>
+</section>
 
-function ringSvg(p){const C=2*Math.PI*33;const off=isNaN(p)?C:C*(1-p);return `<div class="ring"><svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="33" fill="none" stroke="#EDEFF3" stroke-width="8"/><circle cx="39" cy="39" r="33" fill="none" stroke="#F7C93E" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><div class="c"><b>${isNaN(p)?'–':Math.round(p*100)+' %'}</b><small>vom Ziel</small></div></div>`;}
-function axis(W,H,x0,x1){return `<g font-size="10" fill="#6B7785"><text x="0" y="${H-6}">${dyear(x0)}</text><text x="${W}" y="${H-6}" text-anchor="end">${x1===today()?'heute':dyear(x1)}</text></g>`;}
+<section id="chat" class="view" hidden>
+  <div id="msgs" class="wrap" role="log" aria-label="Nachrichten"></div>
+  <form id="chat-form" autocomplete="off"><div class="wrap">
+    <label class="sr" for="chat-text">Nachricht</label>
+    <textarea id="chat-text" rows="1" maxlength="2000" placeholder="Nachricht an alle"></textarea>
+    <button class="main">Senden</button></div>
+  </form>
+</section>
 
-function weightChart(h=130,useRange=false){
-  let w=weights();if(useRange)w=w.filter(x=>inRange(x.date));
-  else{const sk=num(S.settings.startWeight),sd=S.settings.startDate;if(!isNaN(sk)&&sd&&!w.find(x=>x.date===sd))w=[{date:sd,kg:sk},...w.filter(x=>x.date>sd)];}
-  if(w.length<2)return `<div class="empty">Noch zu wenig Gewichtseinträge für eine Kurve.<br>Ab dem zweiten Eintrag geht es los.</div>`;
-  const pts=w;
-  const W=338,pad=8,x0=pts[0].date,x1=today(),span=Math.max(1,daysBetween(x0,x1));
-  const ys=pts.map(p=>p.kg),lo=Math.min(...ys)-0.5,hi=Math.max(...ys)+0.5;
-  const X=d=>pad+(W-2*pad)*daysBetween(x0,d)/span,Y=k=>pad+(h-30-2*pad)*(1-(k-lo)/(hi-lo));
-  const dots=pts.map(p=>`<circle cx="${X(p.date).toFixed(1)}" cy="${Y(p.kg).toFixed(1)}" r="2.2" fill="#D5DAE2"/>`).join('');
-  const tr=pts.map(p=>{const win=pts.filter(q=>Math.abs(daysBetween(q.date,p.date))<=3);return {date:p.date,kg:win.reduce((s,q)=>s+q.kg,0)/win.length};});
-  const path=tr.map((p,i)=>(i?'L':'M')+X(p.date).toFixed(1)+' '+Y(p.kg).toFixed(1)).join(' ');
-  const e=tr[tr.length-1];
-  return `<svg class="chart" viewBox="0 0 ${W} ${h}">${dots}<path d="${path}" fill="none" stroke="#2B3A4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(e.date).toFixed(1)}" cy="${Y(e.kg).toFixed(1)}" r="6" fill="#F7C93E" stroke="#2B3A4A" stroke-width="2"/>${axis(W,h,x0,x1)}</svg>`;
-}
-function itemsTxt(e){return e.items?e.items.map(i=>i.n+(i.s&&i.s!=='merkbar'?' '+i.s:'')).join(', '):(e.tags||[]).join(', ')+(e.strength?' · '+e.strength:'');}
-function entryText(e){
-  const s=v=>`<span>${v}</span>`;
-  switch(e.type){
-    case 'weight':return `${fmt(num(e.kg))} kg`;
-    case 'piks':return `Piks ${s('· '+e.mg+' mg'+(e.clicks?' · '+e.clicks+' Klicks':'')+(e.site?' · '+e.site:''))}`;
-    case 'mood':return s((e.tags||[]).join(', '));
-    case 'body':return s((e.tags||[]).join(', '));
-    case 'side':return (e.tags||[]).length?itemsTxt(e):'Keine Nebenwirkungen';
-    case 'digest':return s('Verdauung '+e.tag);
-    case 'protein':return s('Protein '+e.g+' g');
-    case 'size':return [e.hose?'Hose '+e.hose:'',e.oberteil?'Oberteil '+e.oberteil:'',e.bh?'BH '+e.bh:''].filter(Boolean).join(' · ');
-    case 'win':return e.text;
-    case 'pain':return (e.tags||[]).length?'Schmerzen: '+itemsTxt(e):'Schmerzfrei';
-    case 'sleep':return s('Schlaf '+e.q+(e.h?' · '+e.h+' h':''));
-    case 'cycle':return s('Zyklus: '+(e.tags||[]).join(', '));
-    case 'circ':return s('Umfang '+['brust','bauch','huefte','oberarm','oberschenkel'].filter(k=>e[k]).map(k=>({brust:'Brust',bauch:'Bauch',huefte:'Hüfte',oberarm:'Oberarm',oberschenkel:'Oberschenkel'})[k]+' '+e[k]).join(', '));
-    case 'blood':return s('Blutwerte: '+(e.vals||[]).map(v=>v.n+' '+v.v).join(', '));
-    case 'bp':return s('Blutdruck '+e.sys+'/'+e.dia);
-    case 'tip':return e.text;
-  }return '';
-}
+<section id="entdecken" class="view wrap" hidden>
+  <div class="head"><h1>Entdecken</h1></div>
+  <label class="sr" for="q">Suchen</label>
+  <input id="q" type="search" placeholder="Suchen: Frühstück, vegan, Keramik …">
+  <div id="cats" class="chips scroll"></div>
+  <p id="cat-info" class="dim"></p>
+  <div id="guide" class="cards"></div>
+</section>
+</main>
 
-function rStart(){
-  const st=S.settings,t=trend(),sk=startKg(),lw=last('weight'),win=last('win'),pg=proteinGoal(),pt=proteinToday(),pd=penDays();
-  const loss=(!isNaN(sk)&&!isNaN(t))?sk-t:NaN;
-  const sizes=byType('size');const ls=sizes[sizes.length-1];
-  let success=null;if(win)success={d:win.date,t:win.text};if(ls&&(!success||ls.date>success.d))success={d:ls.date,t:[ls.hose?'Hose '+ls.hose:'',ls.oberteil?'Oberteil '+ls.oberteil:'',ls.bh?'BH '+ls.bh:''].filter(Boolean).join(', ')};
-  const entries=[...S.entries].sort((a,b)=>a.date===b.date?(a.id<b.id?1:-1):(a.date<b.date?1:-1)).slice(0,3);
-  main.innerHTML=`
-    <div class="head"><span>${st.name?'Hallo '+st.name+'<br>':''}${weekNo()?'Woche '+weekNo()+' · ':''}${st.dose} mg<br><b>${isNaN(loss)?'–':(loss>=0?'−':'+')+fmt(Math.abs(loss))+' kg'}</b> ${st.startDate?'seit '+dlong(st.startDate):''}</span>${ringSvg(progress())}</div>
-    ${weightChart()}
-    <div class="now">
-      <div><small>Zuletzt gewogen${lw?', '+dlong(lw.date):''}</small><div class="w">${lw?'<b>'+fmt(num(lw.kg))+'</b> kg':'–'}</div></div>
-      <div><small>Letzter Erfolg${success?', '+dlong(success.d):''}</small><span class="s" title="${success?success.t:''}">${success?success.t:'noch keiner'}</span></div>
-    </div>
-    ${st.tracks.protein?`<div class="prot">Proteinziel am Tag <b>${isNaN(pg)?'–':pg+' g'}</b></div>`:''}
-    <div class="entry today" onclick="go('tracks')"><div class="d">${dlabel(today())}</div><div class="t"><i>+</i>Heute eintragen</div><div></div></div>
-    ${entries.length?entries.map(e=>`<div class="entry tap" onclick="showDay('${e.date}')"><div class="d">${dlabel(e.date)}</div><div>${entryText(e)}</div><div></div></div>`).join(''):'<div class="empty">Dein Tagebuch ist noch leer.<br>Fang mit dem Gewicht an, oder mit dem letzten Piks.</div>'}
-    <div class="foot">Nächster Piks <b>${nextPiks()}</b>${pd!==null?' · Pen '+(pd>0?'noch '+pd+' Tage':'abgelaufen'):''}</div>`;
-}
+<nav class="tabs" aria-label="Bereiche">
+  <a href="#heute"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Heute</a>
+  <a href="#kalender"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Kalender</a>
+  <a href="#treffpunkte"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Treffpunkte</a>
+  <a href="#chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Chat<b id="unread" hidden></b></a>
+  <a href="#entdecken"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>Entdecken</a>
+</nav>
 
-let dtab='all';
-const OTHERS=[
- {k:'Piks-Tage',t:'Übelkeit kommt bei vielen in den ersten 24 bis 48 Stunden nach dem Piks und lässt dann nach. Wer das weiß, plant den Piks-Tag ruhiger.',q:'Forum'},
- {k:'Piks-Tage',t:'Fettreiches, stark Gewürztes und sehr Süßes verstärken die Übelkeit spürbar. Viele essen rund um den Piks bewusst schlicht.',q:'Forum'},
- {k:'Essen',t:'Kleine, häufige Mahlzeiten werden deutlich besser vertragen als große Portionen.',q:'Forum'},
- {k:'Essen',t:'Protein zuerst auf den Teller: Bei wenig Appetit ist der Magen schnell voll. Was zuerst kommt, kommt sicher an.',q:'Forum'},
- {k:'Essen',t:'Langsam essen und früher aufhören. Das Sättigungsgefühl kommt unter der Therapie verzögert an, viele überschätzen die Portion.',q:'Forum'},
- {k:'Verdauung',t:'Mindestens zwei Liter am Tag trinken. Das senkt bei vielen das Risiko für Verstopfung deutlich.',q:'Forum'},
- {k:'Verdauung',t:'Ballaststoffe langsam steigern, nicht auf einmal. Sonst wird aus Verstopfung Völlegefühl.',q:'Forum'},
- {k:'Muskeln',t:'Gewichtsverlust geht oft mit Muskelverlust einher, wenn Protein zu kurz kommt. Genannt werden mindestens 1,2 g je Kilo Körpergewicht am Tag und regelmäßiges Krafttraining.',q:'Ernährungsmedizin, zitiert im Forum'},
- {k:'Geduld',t:'Der volle Wirkspiegel ist erst nach etwa vier Wochen erreicht. Nebenwirkungen kommen manchmal erst Tage nach dem Piks, und die Waage reagiert nicht linear.',q:'Forum, Pharmakokinetik'},
- {k:'Geduld',t:'Viele bleiben dauerhaft auf einer niedrigeren Dosis, weil sie dort gut zurechtkommen. Die beste Dosis ist die, die wirkt und verträglich ist. Das entscheidet die Ärztin oder der Arzt.',q:'Forum'},
- {k:'Handhabung',t:'Eine vergessene Dosis kann laut Fachinformation innerhalb von vier Tagen nachgeholt werden. Danach wird sie ausgelassen und der gewohnte Tag beibehalten.',q:'Fachinformation'},
- {k:'Handhabung',t:'Der Piks-Tag kann laut Fachinformation gewechselt werden, wenn zwischen zwei Dosen mindestens drei Tage liegen.',q:'Fachinformation'},
- {k:'Handhabung',t:'Der Piks geht laut Fachinformation zu jeder Tageszeit, mit oder ohne Essen, in Bauch, Oberschenkel oder Oberarm. Die Stelle wird jedes Mal gewechselt.',q:'Fachinformation'},
- {k:'Handhabung',t:'Vor Operationen und bei Kinderwunsch die Therapie unbedingt beim Arztgespräch nennen. Das Medikament verlangsamt die Magenentleerung, das ist für die Narkose wichtig.',q:'Forum, Fachinformation'},
- {k:'Ärztlich abklären',t:'Starke Schmerzen im Oberbauch, anhaltendes Erbrechen oder Zeichen von Austrocknung sind kein Fall für Tipps. Das gehört sofort zur Ärztin oder zum Arzt.',q:'Fachinformation'}
-];
-function rOthers(){let k='';return `<p class="lead">Was in Foren und in der Fachinformation immer wieder genannt wird. Berichte, keine Anweisungen. Was für dich passt, besprichst du mit deiner Ärztin oder deinem Arzt.</p>
-  ${OTHERS.map(o=>{const h=o.k!==k?`<div class="sec">${o.k}</div>`:'';k=o.k;return h+`<div class="entry" style="grid-template-columns:1fr"><div>${o.t}<br><span style="font-size:11px">${o.q}</span></div></div>`;}).join('')}
-  <p class="note">Stand: September 2026. Quellen: glp-1forum.de, abnehmen.com, Fachinformation Mounjaro (EMA). Wird mit Updates aktualisiert.</p>`;}
-function dtabs(){return `<div class="tabs"><span class="${dtab==='all'?'on':''}" onclick="dtab='all';render()">Einträge</span><span class="${dtab==='tip'?'on':''}" onclick="dtab='tip';render()">Was mir hilft</span><span class="${dtab==='others'?'on':''}" onclick="dtab='others';render()">Was andere berichten</span></div>`;}
-function rDiary(){const all=[...S.entries].sort((a,b)=>a.date===b.date?(a.id<b.id?1:-1):(a.date<b.date?1:-1));const entries=dtab==='tip'?all.filter(e=>e.type==='tip'):all.filter(e=>e.type!=='tip');let lastD='';
-  if(dtab==='others'){main.innerHTML=`<div class="head"><span>${OTHERS.length} Punkte</span><span></span></div><h1>Tagebuch.</h1>${dtabs()}${rOthers()}`;return;}
-  main.innerHTML=`<div class="head"><span>${entries.length} Einträge</span><span>${S.settings.startDate?'seit '+dyear(S.settings.startDate):''}</span></div><h1>Tagebuch.</h1>
-  ${dtabs()}
-  ${dtab==='tip'?`<div class="entry today" onclick="openSheet('tip')"><div class="d"></div><div class="t"><i>+</i>Neuen Tipp festhalten</div><div></div></div>`:''}
-  ${entries.length?entries.map(e=>{const first=e.date!==lastD;lastD=e.date;return `<div class="entry tap" onclick="showDay('${e.date}')"><div class="d">${first?dlabel(e.date):''}</div><div>${dtab==='tip'?fullText(e):entryText(e)}</div><div class="x" onclick="event.stopPropagation();askDel('${e.id}')">×</div></div>`;}).join(''):`<div class="empty">${dtab==='tip'?'Noch nichts gesammelt.<br>Was dir hilft, gehört hierher.':'Noch keine Einträge.'}</div>`}`;}
-function fullText(e){switch(e.type){
-  case 'side':return (e.items||[]).length?e.items.map(i=>i.n+' ('+i.s+')').join(', '):'Keine Nebenwirkungen';
-  case 'pain':return (e.items||[]).length?'Schmerzen: '+e.items.map(i=>i.n+' ('+i.s+')').join(', '):'Schmerzfrei';
-  case 'blood':return 'Blutwerte: '+(e.vals||[]).map(v=>v.n+' '+v.v).join(', ');
-  case 'tip':return e.text+(e.against?' · hilft bei: '+e.against:'');
-  default:return entryText(e).replace(/<[^>]+>/g,'');}}
-function showDay(date){const list=S.entries.filter(e=>e.date===date);const d=new Date(date+'T12:00');
-  show(`<h2>${['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][d.getDay()]}, ${dlong(date)} ${date.slice(0,4)}</h2><p class="lead">${list.length} ${list.length===1?'Eintrag':'Einträge'}</p>
-  ${list.map(e=>`<div class="entry"><div class="d">${e.type==='tip'?'Tipp':(TRACKS.find(t=>t.id===e.type)?.n||'')}</div><div>${fullText(e)}</div><div class="x" onclick="askDel('${e.id}');closeSheet()">×</div></div>`).join('')}
-  <button class="btn ghost" onclick="closeSheet();go('tracks')">Nachtragen</button>`);}
-const LASTTXT={weight:()=>{const e=last('weight');return e?'Zuletzt '+dlong(e.date)+', '+fmt(num(e.kg))+' kg':'Noch nichts'},
-  piks:()=>{const e=last('piks');return e?dlong(e.date)+', '+e.mg+' mg'+(e.site?', '+e.site:''):'Noch nichts'},
-  mood:()=>{const e=last('mood');return e?dlong(e.date)+': '+(e.tags||[]).join(', '):'Noch nichts'},
-  body:()=>{const e=last('body');return e?dlong(e.date)+': '+(e.tags||[]).join(', '):'Noch nichts'},
-  side:()=>{const e=last('side');return e?dlong(e.date)+': '+(itemsTxt(e)||'keine'):'Noch nichts'},
-  digest:()=>{const e=last('digest');return e?dlong(e.date)+': '+e.tag:'Noch nichts'},
-  protein:()=>{const g=proteinGoal();return isNaN(g)?'Zielgewicht in den Einstellungen setzen':'Tagesziel '+g+' g, aus deinem Zielgewicht'},
-  size:()=>{const e=last('size');return e?[e.hose?'Hose '+e.hose:'',e.oberteil?'Oberteil '+e.oberteil:'',e.bh?'BH '+e.bh:''].filter(Boolean).join(', '):'Noch nichts'},
-  win:()=>{const e=last('win');return e?dlong(e.date)+': '+e.text:'Noch nichts'},
-  pain:()=>{const e=last('pain');return e?dlong(e.date)+': '+(itemsTxt(e)||'schmerzfrei'):'Knie, Rücken, Füße, Gelenke'},
-  sleep:()=>{const e=last('sleep');return e?dlong(e.date)+': '+e.q:'Wie du geschlafen hast'},
-  cycle:()=>{const p=byType('cycle').filter(e=>(e.tags||[]).includes('Periode'));const l=p[p.length-1];return l?'Tag '+(daysBetween(l.date,today())+1):'Noch nichts'},
-  circ:()=>{const e=last('circ');return e?dlong(e.date)+(e.bauch?', Bauch '+e.bauch+' cm':''):'Alle paar Wochen, kein Muss'},
-  blood:()=>{const e=last('blood');return e?'Befund vom '+dlong(e.date):'Leber, Cholesterin, Harnsäure, HbA1c'},
-  bp:()=>{const e=last('bp');return e?dlong(e.date)+': '+e.sys+'/'+e.dia:'Noch nichts'},
-  tip:()=>{const n=byType('tip').length;return n?n+' gesammelt':'Was dir hilft, in deinen Worten'}};
-function rTracksWrap(){if(ttab==='ch')rCharts();else rTracks();}
-function subTabs(){return `<div class="tabs"><span class="${ttab==='in'?'on':''}" onclick="ttab='in';render()">Eintragen</span><span class="${ttab==='ch'?'on':''}" onclick="ttab='ch';render()">Grafiken</span></div>`;}
-function rTracks(){
-  const t=S.settings.tracks,on=TRACKS.filter(x=>t[x.id]),off=TRACKS.filter(x=>!t[x.id]);
-  main.innerHTML=`<div class="head"><span>${dlong(today())}</span><span>${weekNo()?'Woche '+weekNo():''}</span></div><h1>Tracks.</h1>${subTabs()}<p class="lead">Hier ist alles, was du am heutigen Tag dokumentieren möchtest. Ein Nachtrag ist immer möglich.</p>
-    <div class="sec">Deine Tracks</div>${on.map(x=>x.id==='protein'?`<div class="tr" onclick="go('settings')"><div class="n">${x.n}<small>${LASTTXT.protein()}</small></div><div class="v"></div></div>`:`<div class="tr" onclick="openSheet('${x.id}')"><div class="n">${x.n}<small>${LASTTXT[x.id]()}</small></div><div class="v"><i>+</i></div></div>`).join('')}
-    ${off.length?'<div class="sec">Weitere Tracks</div>'+off.map(x=>`<div class="tr off" onclick="showTrack('${x.id}')"><div class="n">${x.n}${x.full?'<span class="full">Voll</span>':''}<small>${x.d}</small></div><div class="v"><i>+</i></div></div>`).join(''):''}
-    <div class="foot">Tracks ordnen und abschalten in den Einstellungen</div>`;
-}
-const pop=document.getElementById('pop');
-function showTrack(id){const x=TRACKS.find(t=>t.id===id);const on=S.settings.tracks[id];pop.innerHTML=`<h2>${x.n}${x.full?'<span class="full">Voll</span>':''}</h2><p>${x.d}</p>${x.full?'<p>Teil der Vollversion. In der Testversion ist alles frei.</p>':''}<button class="btn" onclick="toggleTrack('${id}');closePop()">${on?'Track ausschalten':'Track einschalten'}</button><p class="none" onclick="closePop()">Schließen</p>`;pop.style.display='block';document.getElementById('back').style.display='block';}
-function closePop(){pop.style.display='none';if(sheet.style.display!=='block')document.getElementById('back').style.display='none';}
-function toggleTrack(id){S.settings.tracks[id]=S.settings.tracks[id]?0:1;save();render();}
+<dialog id="dlg-join"><form method="dialog" id="join-form">
+  <h2>Zur Gruppe</h2>
+  <p id="join-info"></p>
+  <label for="j-name">Dein Name</label><input id="j-name" maxlength="40" required autocomplete="given-name">
+  <div id="j-code-row"><label for="j-code">Gruppencode</label><input id="j-code" maxlength="60" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+  <p id="join-err" class="err" role="alert"></p>
+  <div class="row"><button class="main">Speichern</button><button type="button" class="quiet" data-act="close">Nur Reiseführer ansehen</button></div>
+  <div id="join-more" hidden>
+    <h3>Dabei sind</h3><p id="members"></p>
+    <div class="row"><button type="button" id="btn-invite">Einladungslink kopieren</button><button type="button" id="btn-leave" class="quiet">Auf diesem Gerät abmelden</button></div>
+  </div>
+</form></dialog>
 
-/* ---------- Eingabeblätter ---------- */
-const ICON={
-  uebel:'<path d="M4 14c2-4 6-6 8-2s6 2 8-2"/><path d="M12 18v3"/>',voll:'<circle cx="12" cy="13" r="7"/><path d="M12 6V3"/>',sod:'<path d="M12 20c-4 0-6-3-6-7l6-9 6 9c0 4-2 7-6 7z"/>',
-  kopf:'<circle cx="12" cy="12" r="8"/><path d="M8 15h8M9 9h.01M15 9h.01"/>',muede:'<path d="M3 12h4l2-6 3 12 3-8 2 2h4"/>',schwindel:'<path d="M4 12a8 8 0 1 0 8-8"/><path d="M8 12a4 4 0 1 0 4-4"/>',
-  bauch:'<path d="M6 12h12M6 8h12M6 16h12"/>',stern:'<path d="M12 3l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/>',
-  gut:'<circle cx="12" cy="12" r="8"/><path d="M8 13c1 2 3 3 4 3s3-1 4-3"/>',okay:'<circle cx="12" cy="12" r="8"/><path d="M8 14h8"/>',schlecht:'<circle cx="12" cy="12" r="8"/><path d="M8 16c1-2 3-3 4-3s3 1 4 3"/>',
-  energie:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',leicht:'<path d="M12 20V6M6 12l6-6 6 6"/>',schwer:'<path d="M12 4v14M6 12l6 6 6-6"/>',satt:'<path d="M5 12h14M12 5v14" transform="rotate(45 12 12)"/>',hunger:'<path d="M8 4v16M16 4v16M8 12h8"/>',
-  normal:'<path d="M5 12h14"/>',fest:'<circle cx="12" cy="12" r="5"/>',weich:'<path d="M4 12c2-4 5-4 8 0s6 4 8 0"/>',keiner:'<path d="M5 5l14 14M19 5L5 19"/>',
-  periode:'<path d="M12 4c3 5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6 6-11z"/>',wasser:'<path d="M4 10c3-3 5-3 8 0s5 3 8 0M4 16c3-3 5-3 8 0s5 3 8 0"/>',
-  kraft:'<path d="M4 10v4M20 10v4M7 8v8M17 8v8M7 12h10"/>',mond:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',ruhig:'<path d="M4 12h16"/>',unruhig:'<path d="M3 12l3-4 3 8 3-8 3 8 3-8 3 4"/>',
-  ruhe:'<circle cx="12" cy="12" r="8"/><path d="M9 11h.01M15 11h.01M9 15h6"/>',gereizt:'<circle cx="12" cy="12" r="8"/><path d="M8 9l3 2M16 9l-3 2M9 16h6"/>'
-};
-const ic=(k,l,sel)=>`<div class="ic${sel?' sel':''}" data-l="${l}"><svg viewBox="0 0 24 24" fill="none" stroke="#2B3A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg><span>${l}</span></div>`;
-const back=document.getElementById('back'),sheet=document.getElementById('sheet'),body=document.getElementById('sheetBody');
-back.onclick=()=>{closeSheet();closePop();};
-function closeSheet(){sheet.style.display='none';if(pop.style.display!=='block')back.style.display='none';}
-function show(html){body.innerHTML='<div class="grip"></div>'+html;back.style.display='block';sheet.style.display='block';sheet.scrollTop=0;
-  body.querySelectorAll('.ic').forEach(e=>e.onclick=()=>{if(e.parentNode.dataset.single)e.parentNode.querySelectorAll('.ic').forEach(x=>x.classList.remove('sel'));e.classList.toggle('sel');if(e.parentNode.dataset.per)perRows();});
-  body.querySelectorAll('.scale i').forEach(e=>e.onclick=()=>{e.parentNode.querySelectorAll('i').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');});
-  body.querySelectorAll('.body .z').forEach(z=>z.onclick=()=>{body.querySelectorAll('.body .z').forEach(x=>x.classList.remove('sel'));z.classList.add('sel');});
-  const f=body.querySelector('input.big');if(f)setTimeout(()=>f.focus(),150);}
-const sel=(id)=>[...body.querySelectorAll('#'+id+' .ic.sel')].map(e=>e.dataset.l);
-const val=id=>{const e=body.querySelector('#'+id);return e?e.value.trim():'';};
-const when=()=>`<div class="when">Für <input type="date" id="dt" value="${today()}"></div>`;
-function done(msg){closeSheet();toast(msg);render();}
-function perRows(){const per=body.querySelector('#per');if(!per)return;const names=[...body.querySelectorAll('#tags .ic.sel')].map(e=>e.dataset.l);const keep={};per.querySelectorAll('.pr').forEach(r=>{const on=r.querySelector('.scale i.sel');keep[r.dataset.n]=on?on.textContent:'';});
-  per.innerHTML=names.map(n=>`<div class="pr" data-n="${n}"><div class="sub" style="margin-top:14px">${n}</div><div class="scale">${['leicht','merkbar','stark'].map(x=>`<i class="${(keep[n]||'merkbar')===x?'sel':''}">${x}</i>`).join('')}</div></div>`).join('');
-  per.querySelectorAll('.scale i').forEach(e=>e.onclick=()=>{e.parentNode.querySelectorAll('i').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');});}
-function perItems(){return [...body.querySelectorAll('#per .pr')].map(r=>({n:r.dataset.n,s:(r.querySelector('.scale i.sel')||{}).textContent||''}));}
-function hl(k){body.querySelectorAll('.fig .line').forEach(l=>l.classList.remove('on'));const l=body.querySelector('#l-'+k);if(l)l.classList.add('on');}
-function daysSincePiks(){const p=last('piks');if(!p)return '';const n=daysBetween(p.date,today());return 'Tag '+(n+1)+' nach dem Piks. ';}
-const SITES=(()=>{const a=[['Oberarm links',26,88],['Oberarm rechts',124,88],['Oberschenkel links oben',56,178],['Oberschenkel links unten',54,206],['Oberschenkel rechts oben',94,178],['Oberschenkel rechts unten',96,206]];
-  const cx=75,cy=126,r=17;['12','1','3','5','6','7','9','11'].forEach((h,i)=>{const ang=(i*45-90)*Math.PI/180;a.push(['Bauch '+h+' Uhr',+(cx+r*Math.cos(ang)).toFixed(1),+(cy+r*Math.sin(ang)).toFixed(1)]);});return a;})();
-function bodyMap(){const prev=byType('piks').slice(-6).map(e=>e.site);const lastSite=prev[prev.length-1];
-  return `<svg class="body" viewBox="0 0 150 250" style="width:190px"><g fill="none" stroke="#C9D0DA" stroke-width="1.6" stroke-linejoin="round"><circle cx="75" cy="22" r="14"/><path d="M62 40 C 46 46, 40 58, 38 80 L 32 122 C 30 132, 40 134, 42 124 L 50 88 L 50 150 L 46 236 L 66 236 L 72 168 L 78 168 L 84 236 L 104 236 L 100 150 L 100 88 L 108 124 C 110 134, 120 132, 118 122 L 112 80 C 110 58, 104 46, 88 40 Z"/></g>
-  <circle cx="75" cy="126" r="2" fill="#C9D0DA"/><circle cx="75" cy="126" r="17" fill="none" stroke="#EDEFF3" stroke-dasharray="2 3"/>
-  ${SITES.map(s=>`<circle class="z ${prev.includes(s[0])&&s[0]!==lastSite?'prev':''} ${s[0]===lastSite?'last':''}" data-site="${s[0]}" cx="${s[1]}" cy="${s[2]}" r="6.5"/>`).join('')}
-  <text x="75" y="246" style="font-size:8px">${lastSite?'Zuletzt: '+lastSite:'Bauch: im Uhrzeigersinn um den Nabel'}</text></svg>`;}
-const BLOOD=['Gesamtcholesterin','LDL','HDL','Triglyceride','Harnsäure','GPT (ALT)','GOT (AST)','HbA1c','Nüchternglukose','Vitamin D','Ferritin','TSH'];
-function openSheet(id){
-  const st=S.settings,d=when();
-  const sheets={
-    weight:()=>show(`<h2>Gewicht</h2><p class="lead">Es zählt der Wochentrend. Ein einzelner Tag sagt wenig.</p>${d}<input class="big" id="kg" inputmode="decimal" placeholder="0,0"><button class="btn" onclick="sv('weight')">Festhalten</button>`),
-    piks:()=>show(`<h2>Piks</h2><p class="lead">Dosis laut Packung. Stelle antippen: gelb umrandet die letzte, grau die davor.</p>${d}
-      <div class="f2"><div><label>Dosis (mg)</label><select id="mg">${DOSES.map(x=>`<option ${st.dose===x?'selected':''}>${x}</option>`).join('')}</select></div>${st.clicking?`<div><label>Klicks</label><input id="clicks" inputmode="numeric" placeholder="${st.clicksPerDose||''}"></div>`:''}</div>
-      <div class="sub">Stelle</div>${bodyMap()}<button class="btn" onclick="sv('piks')">Festhalten</button>`),
-    mood:()=>show(`<h2>Stimmung</h2><p class="lead">Ein Tipp reicht. Mehrere gehen.</p>${d}<div class="grid" id="tags">${ic('gut','Gut')}${ic('okay','Okay')}${ic('schlecht','Mies')}${ic('stern','Stolz')}${ic('energie','Motiviert')}${ic('gereizt','Gereizt')}${ic('ruhe','Ruhig')}${ic('unruhig','Unruhig')}</div><button class="btn" onclick="sv('mood')">Festhalten</button>`),
-    body:()=>show(`<h2>Körpergefühl</h2><p class="lead">Wie sich der Körper heute anfühlt.</p>${d}<div class="grid" id="tags">${ic('energie','Energie')}${ic('muede','Müde')}${ic('leicht','Leicht')}${ic('schwer','Schwer')}${ic('satt','Satt')}${ic('hunger','Heißhunger')}${ic('wasser','Aufgedunsen')}${ic('kraft','Kräftig')}</div><button class="btn" onclick="sv('body')">Festhalten</button>`),
-    side:()=>show(`<h2>Nebenwirkungen</h2><p class="lead">${daysSincePiks()}Tipp an, was da ist. Dann für jedes: wie stark.</p>${d}<div class="grid" id="tags" data-per="1">${ic('uebel','Übel')}${ic('voll','Voll')}${ic('sod','Sodbrennen')}${ic('kopf','Kopfweh')}${ic('muede','Müde')}${ic('schwindel','Schwindel')}${ic('bauch','Bauchweh')}${ic('stern','Anderes')}</div><div id="per"></div><button class="btn" onclick="sv('side')">Festhalten</button><p class="none" onclick="sv('side',1)">Heute nichts davon</p>`),
-    digest:()=>show(`<h2>Verdauung</h2><p class="lead">Eines antippen.</p>${d}<div class="grid" id="tags" data-single="1">${ic('normal','Normal')}${ic('fest','Fest')}${ic('weich','Weich')}${ic('keiner','Keiner')}</div><button class="btn" onclick="sv('digest')">Festhalten</button>`),
-    protein:()=>show(`<h2>Protein</h2><p class="lead">Gramm dieser Mahlzeit. Mehrere Einträge am Tag werden addiert. ${isNaN(proteinGoal())?'':'Ziel heute: '+proteinGoal()+' g.'}</p>${d}<input class="big" id="g" inputmode="numeric" placeholder="0"><button class="btn" onclick="sv('protein')">Festhalten</button>`),
-    size:()=>show(`<h2>Konfektion</h2><p class="lead">Nur eintragen, was neu ist.</p>${d}<div class="f2"><div><label>Hose</label><input id="hose" placeholder="40"></div><div><label>Oberteil</label><input id="oberteil" placeholder="M"></div><div><label>BH</label><input id="bh" placeholder="80C"></div></div><button class="btn" onclick="sv('size')">Festhalten</button>`),
-    win:()=>show(`<h2>Erfolg jenseits der Waage</h2><p class="lead">In deinen Worten. Kurz reicht.</p>${d}<input class="big" id="text" placeholder="Hose sitzt lockerer" style="font-size:20px"><button class="btn" onclick="sv('win')">Festhalten</button>`),
-    pain:()=>show(`<h2>Schmerzen</h2><p class="lead">Wo tut es heute weh? Dann für jede Stelle: wie stark. Schmerzfreie Tage zählen genauso.</p>${d}<div class="grid" id="tags" data-per="1">${ic('kraft','Knie')}${ic('fest','Hüfte')}${ic('bauch','Rücken')}${ic('leicht','Füße')}${ic('energie','Schulter')}${ic('hunger','Hände')}${ic('kopf','Kopf')}${ic('stern','Anderes')}</div><div id="per"></div><button class="btn" onclick="sv('pain')">Festhalten</button><p class="none" onclick="sv('pain',1)">Heute schmerzfrei</p>`),
-    sleep:()=>show(`<h2>Schlaf</h2><p class="lead">Wie war die letzte Nacht?</p>${d}<div class="grid" id="tags" data-single="1">${ic('gut','Gut')}${ic('okay','Okay')}${ic('unruhig','Unruhig')}${ic('schlecht','Schlecht')}${ic('mond','Wenig')}${ic('ruhig','Tief')}</div><div class="f1"><label>Stunden (optional)</label><input id="h" inputmode="decimal" placeholder="7"></div><button class="btn" onclick="sv('sleep')">Festhalten</button>`),
-    cycle:()=>show(`<h2>Zyklus</h2><p class="lead">Periode markiert Tag 1. Der Rest ist, was du spürst.</p>${d}<div class="grid" id="tags">${ic('periode','Periode')}${ic('hunger','Heißhunger')}${ic('voll','Völlegefühl')}${ic('wasser','Wasser')}${ic('fest','Verdauung träge')}${ic('muede','Müde')}</div><button class="btn" onclick="sv('cycle')">Festhalten</button>`),
-    circ:()=>show(`<h2>Umfang</h2><p class="lead">Tippe ein Feld an, die Figur zeigt die Stelle. Morgens, stehend, Maßband waagrecht.</p>${d}
-      <div class="fig"><svg viewBox="0 0 150 330"><g fill="none" stroke="#2B3A4A" stroke-width="2" stroke-linejoin="round"><circle cx="75" cy="28" r="18"/><path d="M60 50 C 40 56, 34 70, 32 96 L 26 150 C 24 162, 34 164, 37 152 L 46 100 L 46 170 L 40 300 L 60 300 L 70 190 L 80 190 L 90 300 L 110 300 L 104 170 L 104 100 L 113 152 C 116 164, 126 162, 124 150 L 118 96 C 116 70, 110 56, 90 50 Z"/></g>
-      <line id="l-oberarm" class="line" x1="30" y1="100" x2="52" y2="100"/><line id="l-brust" class="line" x1="40" y1="82" x2="110" y2="82"/><line id="l-bauch" class="line" x1="42" y1="126" x2="108" y2="126"/><line id="l-huefte" class="line" x1="40" y1="166" x2="110" y2="166"/><line id="l-oberschenkel" class="line" x1="44" y1="215" x2="70" y2="215"/></svg>
-      <div>${[['brust','Brust','Stärkste Stelle, immer mit oder immer ohne BH'],['bauch','Bauch','Nabelhöhe, nach dem Ausatmen'],['huefte','Hüfte','Breiteste Stelle'],['oberarm','Oberarm','Mitte, Arm locker'],['oberschenkel','Oberschenkel','Handbreit unter der Leiste']].map(m=>`<div class="m"><label>${m[1]}</label><small>${m[2]}</small><input id="${m[0]}" inputmode="decimal" placeholder="cm" onfocus="hl('${m[0]}')"></div>`).join('')}</div></div><button class="btn" onclick="sv('circ')">Festhalten</button>`),
-    blood:()=>show(`<h2>Blutwerte</h2><p class="lead">Wie am Befund. Was die Zahlen bedeuten, besprichst du mit deiner Ärztin oder deinem Arzt.</p>${d.replace('Für','Befund vom')}<div class="f2">${BLOOD.map((n,i)=>`<div><label>${n}</label><input id="b${i}" inputmode="decimal"></div>`).join('')}</div>
-      <div class="f1"><label>Weiterer Wert (Name)</label><input id="bn" style="font-size:16px"><label>Wert</label><input id="bv" inputmode="decimal"></div><button class="btn" onclick="sv('blood')">Festhalten</button>`),
-    tip:()=>show(`<h2>Was mir hilft</h2><p class="lead">In deinen Worten. Zum Beispiel: zwei Kapseln Siebensalz abends.</p>${d}<input class="big" id="text" placeholder="Was hilft" style="font-size:20px"><div class="f1"><label>Hilft bei (optional)</label><input id="against" placeholder="Verstopfung" style="font-size:16px"></div><button class="btn" onclick="sv('tip')">Festhalten</button>`),
-    bp:()=>show(`<h2>Blutdruck</h2>${d}<div class="f2"><div><label>Oben (systolisch)</label><input id="sys" inputmode="numeric"></div><div><label>Unten (diastolisch)</label><input id="dia" inputmode="numeric"></div></div><button class="btn" onclick="sv('bp')">Festhalten</button>`)
-  };
-  sheets[id]();
-}
-function sv(type,none){
-  const date=val('dt')||today();let e={type,date};
-  if(type==='weight'){if(isNaN(num(val('kg'))))return toast('Bitte ein Gewicht eintragen.');e.kg=val('kg');}
-  if(type==='piks'){e.mg=val('mg');e.clicks=S.settings.clicking?val('clicks'):'';const z=body.querySelector('.body .z.sel');e.site=z?z.dataset.site:'';S.settings.dose=e.mg;}
-  if(type==='mood'||type==='body'){e.tags=sel('tags');if(!e.tags.length)return toast('Tipp mindestens eines an.');}
-  if(type==='side'){e.items=none?[]:perItems();e.tags=e.items.map(i=>i.n);}
-  if(type==='digest'){e.tag=sel('tags')[0];if(!e.tag)return toast('Eines antippen.');}
-  if(type==='protein'){if(isNaN(num(val('g'))))return toast('Bitte Gramm eintragen.');e.g=val('g');}
-  if(type==='size'){e.hose=val('hose');e.oberteil=val('oberteil');e.bh=val('bh');if(!e.hose&&!e.oberteil&&!e.bh)return toast('Mindestens eine Größe.');}
-  if(type==='win'){e.text=val('text');if(!e.text)return toast('Ein paar Worte reichen.');}
-  if(type==='pain'){e.items=none?[]:perItems();e.tags=e.items.map(i=>i.n);if(!none&&!e.tags.length)return toast('Tipp eine Stelle an, oder schmerzfrei.');}
-  if(type==='sleep'){e.q=sel('tags')[0];if(!e.q)return toast('Eines antippen.');e.h=val('h');}
-  if(type==='cycle'){e.tags=sel('tags');if(!e.tags.length)return toast('Tipp mindestens eines an.');}
-  if(type==='circ'){let any=0;['brust','bauch','huefte','oberarm','oberschenkel'].forEach(k=>{const v=val(k);if(v){e[k]=v;any=1;}});if(!any)return toast('Mindestens ein Maß.');}
-  if(type==='blood'){e.vals=BLOOD.map((n,i)=>({n,v:val('b'+i)})).filter(x=>x.v);if(val('bn')&&val('bv'))e.vals.push({n:val('bn'),v:val('bv')});if(!e.vals.length)return toast('Mindestens einen Wert.');}
-  if(type==='tip'){e.text=val('text');e.against=val('against');if(!e.text)return toast('Ein paar Worte reichen.');}
-  if(type==='bp'){e.sys=val('sys');e.dia=val('dia');if(!e.sys||!e.dia)return toast('Beide Werte bitte.');}
-  add(e);done(none?'Festgehalten: heute nichts.':'Festgehalten.');
-}
+<dialog id="dlg-event"><form method="dialog" id="event-form">
+  <h2 id="e-head">Termin eintragen</h2>
+  <label for="e-title">Was?</label><input id="e-title" maxlength="100" required>
+  <div class="half"><div><label for="e-date">Tag</label><input id="e-date" type="date" required></div><div><label for="e-time">Uhrzeit</label><input id="e-time" type="time"></div></div>
+  <label for="e-place">Wo?</label><input id="e-place" maxlength="160" list="known" placeholder="Name oder Adresse">
+  <datalist id="known"></datalist>
+  <label for="e-url">Google-Maps-Link <span class="dim">(freiwillig)</span></label><input id="e-url" inputmode="url" maxlength="1500" placeholder="In Google Maps auf Teilen tippen, hier einfügen">
+  <label for="e-note">Notiz</label><textarea id="e-note" rows="3" maxlength="1000"></textarea>
+  <p id="e-err" class="err" role="alert"></p>
+  <div class="row"><button class="main">Speichern</button><button type="button" class="quiet" data-act="close">Abbrechen</button><button type="button" id="e-del" class="danger" hidden>Löschen</button></div>
+</form></dialog>
 
-/* ---------- Grafiken ---------- */
-function rCharts(){
-  const t=S.settings.tracks;
-  const tabs=[['weight','Gewicht'],t.size?['size','Konfektion']:null,['side','Nebenwirkungen'],t.pain?['pain','Schmerzen']:null,t.sleep?['sleep','Schlaf']:null,t.blood?['blood','Blutwerte']:null,t.circ?['circ','Umfang']:null,t.bp?['bp','Blutdruck']:null,t.cycle?['cycle','Zyklus']:null].filter(Boolean);
-  if(!tabs.find(x=>x[0]===tab))tab='weight';
-  const noRange=['blood','cycle'].includes(tab);
-  main.innerHTML=`<div class="head"><span>${weekNo()?'Woche '+weekNo():''}</span><span>${S.settings.startDate?'seit '+dyear(S.settings.startDate):''}</span></div><h1>Tracks.</h1>${subTabs()}
-    <div class="rng" style="margin-bottom:10px">${tabs.map(x=>`<span class="${x[0]===tab?'on':''}" onclick="tab='${x[0]}';render()">${x[1]}</span>`).join('')}</div>${noRange?'':rangeUI()}<div id="pane"></div>`;
-  document.getElementById('pane').innerHTML=({weight:cWeight,size:cSize,side:cSide,blood:cBlood,circ:cCirc,cycle:cCycle,bp:cBp,pain:cPain,sleep:cSleep})[tab]();
-}
-function cWeight(){const w=weights().filter(x=>inRange(x.date));const sk=range==='all'?startKg():(w[0]||{}).kg,t=trend();return `<p class="lead">Wochentrend. Die Punkte sind Tageswerte.</p>${weightChart(160,true)}
-  <div class="kv"><div><small>${range==='all'?'Start'+(S.settings.startDate?', '+dlong(S.settings.startDate)+' '+S.settings.startDate.slice(0,4):''):'Anfang des Zeitraums'}</small><b>${fmt(sk)}<span>kg</span></b><em>BMI ${fmt(bmi(sk))}</em></div><div><small>Trend jetzt</small><b>${fmt(t)}<span>kg</span></b><em>BMI ${fmt(bmi(t))}</em></div></div>
-  <p class="note">BMI rechnet die App aus Größe und Gewicht. ${w.length} Einträge im Zeitraum.</p>`;}
-function lineChart(series){
-  series=series.map(s=>({...s,pts:s.pts.filter(p=>inRange(p.date))})).filter(s=>s.pts.length);
-  const all=series.flatMap(s=>s.pts);if(all.length<2)return `<div class="empty">Noch zu wenig Einträge im Zeitraum.</div>`;
-  const W=338,H=160,pad=10,ds=all.map(p=>p.date).sort(),x0=ds[0],x1=today(),span=Math.max(1,daysBetween(x0,x1));
-  const vs=all.map(p=>p.v),lo=Math.min(...vs)-1,hi=Math.max(...vs)+1;
-  const X=d=>pad+(W-2*pad)*daysBetween(x0,d)/span,Y=v=>pad+(H-30-2*pad)*(1-(v-lo)/(hi-lo));
-  const paths=series.map(s=>`<path d="${s.pts.map((p,i)=>(i?'L':'M')+X(p.date).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ')}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${s.pts.map(p=>`<circle cx="${X(p.date).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="3.5" fill="${s.color}"/>`).join('')}`).join('');
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${paths}${axis(W,H,x0,x1)}</svg><div class="lg">${series.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`;}
-function cSize(){const s=byType('size').filter(e=>inRange(e.date));const hose=s.filter(e=>num(e.hose)).map(e=>({date:e.date,v:num(e.hose)}));if(hose.length<2)return `<div class="empty">Trag Hosengrößen ein, dann entsteht hier die Treppe.<br>Oberteil und BH stehen im Tagebuch.</div>`;
-  const W=338,H=150,pad=10,x0=hose[0].date,x1=today(),span=Math.max(1,daysBetween(x0,x1)),vs=hose.map(p=>p.v),lo=Math.min(...vs)-1,hi=Math.max(...vs)+1;
-  const X=d=>pad+(W-2*pad)*daysBetween(x0,d)/span,Y=v=>pad+(H-30-2*pad)*(1-(v-lo)/(hi-lo));
-  let p='';hose.forEach((h,i)=>{p+=(i?'H'+X(h.date).toFixed(1)+' V':'M'+X(h.date).toFixed(1)+' ')+Y(h.v).toFixed(1)+' ';});p+='H'+(W-pad);
-  return `<p class="lead">Hose als Treppe. Jede Stufe ein Kauf.</p><svg class="chart" viewBox="0 0 ${W} ${H}"><path d="${p}" fill="none" stroke="#2B3A4A" stroke-width="3"/>${hose.map(h=>`<text x="${X(h.date).toFixed(1)}" y="${(Y(h.v)-8).toFixed(1)}" font-size="11" font-weight="800" fill="#2B3A4A">${h.v}</text>`).join('')}${axis(W,H,x0,x1)}</svg>`;}
-function cSide(){const p=byType('piks'),s=byType('side').filter(e=>inRange(e.date));if(!p.length||!s.length)return `<div class="empty">Braucht Piks-Einträge und Nebenwirkungen.<br>Dann siehst du Tage mit Beschwerden je Woche seit Dosisstufe.</div>`;
-  const stages=[];p.forEach(e=>{const mg=num(e.mg);const l=stages[stages.length-1];if(!(l&&l.mg===mg))stages.push({mg,start:e.date,end:null});});
-  for(let i=0;i<stages.length-1;i++)stages[i].end=stages[i+1].start;
-  const rows=stages.slice(-4).map(st=>{const end=st.end||today();const weeks=[0,0,0,0,0];s.forEach(e=>{if(e.date>=st.start&&e.date<end&&(e.tags||[]).length){const w=Math.min(4,Math.floor(daysBetween(st.start,e.date)/7));weeks[w]++;}});return {mg:st.mg,weeks};});
-  const W=338,rh=44,H=30+rows.length*rh;
-  return `<p class="lead">Tage mit Nebenwirkungen je Woche seit Dosisstufe. So siehst du, ob es nach dem Wechsel ruhiger wird.</p><svg class="chart" viewBox="0 0 ${W} ${H}"><g font-size="9" fill="#6B7785">${['W1','W2','W3','W4','W5+'].map((l,i)=>`<text x="${60+i*54}" y="12">${l}</text>`).join('')}</g>
-    ${rows.map((r,ri)=>`<text x="0" y="${34+ri*rh}" font-size="10" font-weight="700" fill="#6B7785">${fmt(r.mg)} mg</text>${r.weeks.map((n,i)=>n?`<rect x="${56+i*54}" y="${22+ri*rh}" width="${Math.min(50,n*7)}" height="14" rx="3" fill="#F7C93E"/>`:'').join('')}`).join('')}</svg><p class="note">Balkenlänge: Anzahl der Tage mit Einträgen in dieser Woche.</p>`;}
-function cBlood(){const b=byType('blood');if(!b.length)return `<div class="empty">Noch kein Befund eingetragen.</div>`;const A=b[b.length-2],B=b[b.length-1];const names=[...new Set(b.flatMap(e=>e.vals.map(v=>v.n)))];
-  return `<p class="lead">${A?'Zwei Befunde nebeneinander.':'Erster Befund.'} Was die Zahlen bedeuten, besprichst du mit deiner Ärztin oder deinem Arzt.</p><div class="hdr"><span>Wert</span><span>${A?dlong(A.date)+' '+A.date.slice(0,4):''}</span><span>${dlong(B.date)} ${B.date.slice(0,4)}</span></div>
-    ${names.map(n=>{const a=A&&A.vals.find(v=>v.n===n),bb=B.vals.find(v=>v.n===n);const ch=a&&bb&&num(a.v)!==num(bb.v);return `<div class="v3"><div class="n">${n}</div><div class="a">${a?a.v:'–'}</div><div class="b">${bb?bb.v:'–'}${ch?'<i></i>':''}</div></div>`;}).join('')}
-    <p class="note">Der gelbe Punkt heißt nur: Der Wert hat sich seit dem letzten Befund verändert. Nicht gut, nicht schlecht.</p>`;}
-function cCirc(){const c=byType('circ');const mk=(k,name,color)=>({name,color,pts:c.filter(e=>num(e[k])).map(e=>({date:e.date,v:num(e[k])}))});
-  return `<p class="lead">Umfänge im Verlauf.</p>`+lineChart([mk('bauch','Bauch','#2B3A4A'),mk('huefte','Hüfte','#F7C93E'),mk('brust','Brust','#A0A8B3')]);}
-function cBp(){const b=byType('bp');return `<p class="lead">Blutdruck im Verlauf.</p>`+lineChart([{name:'oben',color:'#2B3A4A',pts:b.map(e=>({date:e.date,v:num(e.sys)}))},{name:'unten',color:'#F7C93E',pts:b.map(e=>({date:e.date,v:num(e.dia)}))}]);}
-function weeklyBars(list,isDark,lead,note){
-  list=list.filter(e=>inRange(e.date));if(list.length<2)return `<div class="empty">Noch zu wenig Einträge im Zeitraum.</div>`;
-  const x0=list[0].date,weeks={};list.forEach(e=>{const w=Math.floor(daysBetween(x0,e.date)/7);weeks[w]=weeks[w]||{d:new Set(),f:new Set()};(isDark(e)?weeks[w].d:weeks[w].f).add(e.date);});
-  const n=Math.floor(daysBetween(x0,today())/7)+1,W=338,H=150,bw=Math.max(4,Math.min(24,(W-20)/n-4));
-  const bars=[...Array(n).keys()].map(i=>{const w=weeks[i];const d=w?w.d.size:0,f=w?w.f.size:0;const x=10+i*((W-20)/n);return `<rect x="${x.toFixed(1)}" y="${(110-d*12).toFixed(1)}" width="${bw}" height="${d*12}" rx="2" fill="#2B3A4A"/><rect x="${x.toFixed(1)}" y="112" width="${bw}" height="${f*4}" rx="2" fill="#F7C93E"/>`;}).join('');
-  return `<p class="lead">${lead}</p><svg class="chart" viewBox="0 0 ${W} ${H}"><line x1="10" y1="111" x2="${W-10}" y2="111" stroke="#EDEFF3"/>${bars}${axis(W,H,x0,today())}</svg><p class="note">${note}</p>`;}
-function cPain(){return weeklyBars(byType('pain'),e=>(e.tags||[]).length>0,'Tage mit Schmerzen je Woche, dunkel nach oben. Schmerzfreie Tage gelb nach unten.','Was weniger wird, sieht man hier zuerst. Wo es weh tat, steht im Tagebuch.');}
-function cSleep(){return weeklyBars(byType('sleep'),e=>['Schlecht','Unruhig','Wenig'].includes(e.q),'Schlechte Nächte je Woche dunkel nach oben, gute gelb nach unten.','Stunden stehen im Tagebuch.');}
-function cCycle(){const c=byType('cycle');const starts=[];c.forEach(e=>{if((e.tags||[]).includes('Periode')){const l=starts[starts.length-1];if(!l||daysBetween(l,e.date)>3)starts.push(e.date);}});
-  if(!starts.length)return `<div class="empty">Markiere den ersten Tag deiner Periode, dann beginnt hier der erste Zyklus.</div>`;
-  const total=starts.length,maxOff=Math.max(0,total-3);cycOff=Math.max(0,Math.min(cycOff,maxOff));
-  const idxs=[];for(let i=total-1-cycOff;i>=Math.max(0,total-3-cycOff);i--)idxs.push(i);
-  const cycles=idxs.map(i=>({start:starts[i],end:starts[i+1]||null,len:starts[i+1]?daysBetween(starts[i],starts[i+1]):null}));
-  const W=338,ch=80,H=16+cycles.length*ch,X=d=>30+(W-40)*Math.min(d,34)/34;
-  const TAGS=[['Periode','#2B3A4A'],['Heißhunger','#F7C93E'],['Völlegefühl','#F9DE83'],['Verdauung träge','#D5DAE2'],['Wasser','#C9D0DA']];const few=[];
-  const rows=cycles.map((cy,ci)=>{const y0=16+ci*ch;const inC=e=>e.date>=cy.start&&(!cy.end||e.date<cy.end);
-    const bars=TAGS.map((t,ti)=>c.filter(e=>inC(e)&&(e.tags||[]).includes(t[0])).map(e=>`<rect x="${X(daysBetween(cy.start,e.date)).toFixed(1)}" y="${y0+ti*11}" width="8" height="8" rx="2" fill="${t[1]}"/>`).join('')).join('');
-    const ws=cycOn(cy.start)?weights().filter(w=>inC(w)):[];if(cycOn(cy.start)&&ws.length<2)few.push(cy.len?'ab '+dlong(cy.start):'aktueller');const wp=ws.length>1?(()=>{const vs=ws.map(w=>w.kg),lo=Math.min(...vs),hi=Math.max(...vs);return `<path d="${ws.map((w,i)=>(i?'L':'M')+X(daysBetween(cy.start,w.date)).toFixed(1)+' '+(y0+72-((w.kg-lo)/((hi-lo)||1))*14).toFixed(1)).join(' ')}" fill="none" stroke="#2B3A4A" stroke-width="1.5"/>`;})():'';
-    return `<text x="0" y="${y0+8}" font-size="9" font-weight="700" fill="#6B7785">${cy.len?cy.len+' T.':'jetzt'}</text>${bars}${wp}`;}).join('');
-  const oldest=cycles[cycles.length-1],newest=cycles[0];
-  return `<p class="lead">Zyklen auf Tag 1 ausgerichtet, neuester oben. Gleiche Stellen, gleiche Muster.</p><div class="lg">${TAGS.map(t=>`<span><i style="background:${t[1]}"></i>${t[0]}</span>`).join('')}</div>
-    <svg class="chart" viewBox="0 0 ${W} ${H}"><g font-size="9" fill="#6B7785">${[1,8,15,22,29].map(x=>`<text x="${X(x-1).toFixed(1)}" y="8">${x}</text>`).join('')}</g>${rows}</svg>
-    <div class="cyc"><span class="${cycOff>=maxOff?'dis':''}" onclick="${cycOff>=maxOff?'':'cycOff++;render()'}">‹ ältere</span><span style="color:#2B3A4A">${dlong(oldest.start)} ${oldest.start.slice(0,4)} bis ${newest.end?dlong(newest.end):'heute'}</span><span class="${cycOff<=0?'dis':''}" onclick="${cycOff<=0?'':'cycOff--;render()'}">neuere ›</span></div>
-    <div class="sub">Gewichtskurve einblenden</div><div class="cw">${cycles.map(c=>`<label class="${cycOn(c.start)?'on':''}" onclick="cycW['${c.start}']=!cycOn('${c.start}');render()">${c.len?'ab '+dlong(c.start):'aktueller'}</label>`).join('')}</div>${few.length?`<p class="note">Zu wenig Gewichtseinträge für eine Kurve: ${few.join(', ')}.</p>`:''}`;}
-function cycOn(k){return cycW[k]===undefined?true:!!cycW[k];}
+<dialog id="dlg-place"><form method="dialog" id="place-form">
+  <h2 id="p-head">Treffpunkt eintragen</h2>
+  <label for="p-name">Name</label><input id="p-name" maxlength="100" required placeholder="z. B. Unter dem Stadtturm">
+  <label for="p-address">Adresse</label><input id="p-address" maxlength="160" placeholder="Straße und Ort">
+  <label for="p-url">oder Google-Maps-Link</label><input id="p-url" inputmode="url" maxlength="1500" placeholder="In Google Maps auf Teilen tippen, hier einfügen">
+  <div class="row"><button type="button" id="p-geo">Meinen Standort übernehmen</button></div>
+  <label for="p-note">Notiz</label><textarea id="p-note" rows="2" maxlength="1000"></textarea>
+  <p id="p-err" class="err" role="alert"></p>
+  <div class="row"><button class="main">Speichern</button><button type="button" class="quiet" data-act="close">Abbrechen</button><button type="button" id="p-del" class="danger" hidden>Löschen</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
 
-/* ---------- Einstellungen ---------- */
-function rSettings(){
-  const s=S.settings;const inp=(k,type='text',extra='')=>`<input id="s-${k}" type="${type}" value="${s[k]??''}" ${extra} onchange="setS('${k}',this.value)">`;
-  main.innerHTML=`<div class="head"><span>Version 0.2 · Daten nur auf diesem Gerät</span></div><h1>Einstellungen.</h1>
-    <div class="sec">Über dich</div>
-    <div class="r"><div class="n">Anzeigename</div>${inp('name')}</div>
-    <div class="r"><div class="n">Körpergröße<small>cm</small></div>${inp('height','text','inputmode="decimal"')}</div>
-    <div class="r"><div class="n">Startgewicht<small>kg</small></div>${inp('startWeight','text','inputmode="decimal"')}</div>
-    <div class="r"><div class="n">Startdatum</div>${inp('startDate','date')}</div>
-    <div class="r"><div class="n">Zielgewicht<small>Von dir gesetzt, jederzeit änderbar</small></div>${inp('goal','text','inputmode="decimal"')}</div>
-    <div class="r"><div class="n">Protein je kg Zielgewicht<small>Richtwert 1,2 bis 1,6 g</small></div>${inp('proteinFactor','text','inputmode="decimal"')}</div>
-    <div class="sec">Therapie</div>
-    <div class="r"><div class="n">Medikament<small>Wirkstoff: ${s.ingredient||'–'}</small></div><select onchange="setMed(this.value)">${['Mounjaro','Wegovy','Ozempic','Saxenda','Anderes'].map(m=>`<option ${s.med===m?'selected':''}>${m}</option>`).join('')}</select></div>
-    <div class="r"><div class="n">Aktuelle Dosis<small>laut Packung</small></div><select onchange="setS('dose',this.value)">${DOSES.map(x=>`<option value="${x}" ${s.dose===x?'selected':''}>${x} mg</option>`).join('')}</select></div>
-    <div class="r"><div class="n">Piks-Tag</div><select onchange="setS('piksDay',this.value)">${DAYS.map((x,i)=>`<option value="${i}" ${+s.piksDay===i?'selected':''}>${['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][i]}</option>`).join('')}</select></div>
-    <div class="r"><div class="n">Pen angebrochen am<small>30 Tage haltbar, Rest steht am Start</small></div>${inp('penOpen','date')}</div>
-    <div class="r"><div class="n">Ich klicke den Pen<small>Dosis wird geteilt, Klicks werden mit eingetragen</small></div><div class="sw ${s.clicking?'on':''}" onclick="setS('clicking',${s.clicking?0:1});render()"></div></div>
-    ${s.clicking?`<div class="r"><div class="n">Klicks je volle Dosis<small>Wie es bei deinem Pen zählt</small></div>${inp('clicksPerDose','text','inputmode="numeric"')}</div>`:''}
-    <div class="sec">Tracks</div>
-    ${TRACKS.map(x=>`<div class="r"><div class="n" onclick="showTrack('${x.id}')">${x.n}${x.full?'<span class="full">Voll</span>':''}<small>Antippen für Details</small></div><div class="sw ${s.tracks[x.id]?'on':''}" onclick="toggleTrack('${x.id}')"></div></div>`).join('')}
-    <div class="buy"><b>Testversion</b>Alle Tracks sind freigeschaltet. Der Preis der Vollversion steht noch nicht fest.</div>
-    <div class="sec">Daten</div>
-    <button class="btn ghost" onclick="exportJson()">Exportieren (Datei)</button>
-    <button class="btn ghost" onclick="document.getElementById('importFile').click()">Importieren</button>
-    <button class="btn danger" onclick="wipe()">Alles löschen</button>
-    <div class="sec">Rechtliches</div>
-    <div class="r" onclick="legal('impressum')"><div class="n">Impressum<small>Pflicht bei einer kommerziellen App</small></div><div>›</div></div>
-    <div class="r" onclick="legal('datenschutz')"><div class="n">Datenschutzerklärung<small>Was gespeichert wird, und wo</small></div><div>›</div></div>
-    <div class="r" onclick="legal('nutzung')"><div class="n">Nutzungsbedingungen<small>Kein Medizinprodukt, keine Beratung</small></div><div>›</div></div>
-    <div class="r" onclick="location.href='mailto:hallo@stichhaltig.at?subject=Stichhaltig%20Feedback'"><div class="n">Feedback<small>hallo@stichhaltig.at</small></div><div>›</div></div>
-    <div class="sec">Was die App nicht tut</div>
-    <p class="note">Keine Dosisempfehlung. Keine Diagnose. Keine Bewertung von Werten. Sie hält fest, was du einträgst, und zeigt es dir. Alles Medizinische besprichst du mit deiner Ärztin oder deinem Arzt.</p>`;
-}
-const LEGAL={impressum:['Impressum','<p>Platzhalter. Hier stehen Name, Anschrift, Kontakt und, falls vorhanden, Gewerbe und UID. Pflicht nach ECG und Mediengesetz.</p>'],
-  datenschutz:['Datenschutz','<p>Alle Einträge liegen ausschließlich auf diesem Gerät. Die App hat keinen Server, kein Konto und sendet nichts. Ein Export erzeugt eine Datei, die du selbst verwahrst.</p><p>Gesundheitsdaten nach DSGVO Art. 9 verarbeitest damit nur du selbst. Löschen: Einstellungen, Alles löschen, oder die App deinstallieren.</p><p>Platzhalter, vor Veröffentlichung juristisch prüfen.</p>'],
-  nutzung:['Nutzungsbedingungen','<p>Stichhaltig ist ein Tagebuch, kein Medizinprodukt. Die App gibt keine Empfehlungen zu Dosis oder Therapie, stellt keine Diagnosen und bewertet keine Werte.</p><p>Alle Entscheidungen zur Therapie triffst du mit deiner Ärztin oder deinem Arzt. Die Nutzung erfolgt auf eigene Verantwortung.</p><p>Platzhalter, vor Veröffentlichung juristisch prüfen.</p>']};
-function legal(k){const l=LEGAL[k];pop.innerHTML=`<h2>${l[0]}</h2>${l[1]}<p class="none" onclick="closePop()">Schließen</p>`;pop.style.display='block';back.style.display='block';}
-function setS(k,v){S.settings[k]=v;save();}
-function setMed(m){S.settings.med=m;S.settings.ingredient=({Mounjaro:'Tirzepatid',Wegovy:'Semaglutid',Ozempic:'Semaglutid',Saxenda:'Liraglutid',Anderes:''})[m];save();render();}
-function exportJson(){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stichhaltig-'+today()+'.json';a.click();toast('Export erstellt.');}
-document.getElementById('importFile').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.entries)throw 0;S=o;S.settings=Object.assign({},DEF.settings,S.settings);S.settings.tracks=Object.assign({},DEF.settings.tracks,S.settings.tracks||{});save();render();toast('Importiert.');}catch(e){toast('Das ist keine Export-Datei dieser App.');}};r.readAsText(f);};
-function wipe(){if(confirm('Wirklich alles löschen? Das lässt sich nicht rückgängig machen. Exportiere vorher, wenn du unsicher bist.')){S=JSON.parse(JSON.stringify(DEF));save();render();toast('Alles gelöscht.');}}
-function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2400);}
-
-render();
-</script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
