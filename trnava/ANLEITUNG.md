@@ -1,6 +1,6 @@
 # Trnava gemeinsam: Einrichtung
 
-Adresse der App, sobald sie auf `main` liegt: <https://lieselei.github.io/stichhaltig/trnava/>
+Die App ist der ganze Inhalt dieses Ordners und läuft auf jedem Webspace, zum Beispiel über GitHub Pages.
 
 Reiseführer, Lokale und Shops gehen sofort. Damit alle denselben Kalender, dieselben Treffpunkte und denselben Chat sehen, braucht die App einmalig eine kostenlose Datenbank bei Google Firebase. Das dauert etwa zehn Minuten.
 
